@@ -64,7 +64,8 @@ Hybrid Zonotopes extend traditional zonotopes with:
 Formally, a Hybrid Zonotope is defined as:
 
 $$
-Z = \{\, c + G^c \varepsilon^c + G^b \varepsilon^b \;|\;
+Z = \{\, c + G^c \varepsilon^c + G^b \varepsilon^b
+\;\mid\;
 \varepsilon^c \in [-1,1]^{n_g},\;
 \varepsilon^b \in \{-1,1\}^{n_b},\;
 A^c \varepsilon^c + A^b \varepsilon^b = b
