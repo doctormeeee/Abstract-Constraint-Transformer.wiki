@@ -64,11 +64,11 @@ Hybrid Zonotopes extend traditional zonotopes with:
 Formally, a Hybrid Zonotope is defined as:
 
 $$
-Z = \Big\{\, c + G^c \varepsilon^c + G^b \varepsilon^b \;\Big|\;
+Z = \{\, c + G^c \varepsilon^c + G^b \varepsilon^b \;|\;
 \varepsilon^c \in [-1,1]^{n_g},\;
 \varepsilon^b \in \{-1,1\}^{n_b},\;
 A^c \varepsilon^c + A^b \varepsilon^b = b
-\,\Big\}.
+\,\}.
 $$
 
 #### Three Core Configurations
