@@ -58,7 +58,7 @@ The Hybrid Zonotope method represents ACT's primary novel contribution: a tensor
 #### Mathematical Foundation
 Hybrid Zonotopes extend traditional zonotopes with:
 - **Continuous Generators** ($G^c \in \mathbb{R}^{n \times n_g}, \; \varepsilon^c \in [-1,1]^{n_g}$): Standard zonotope representation
-- **Binary Generators** ($G^b \in \mathbb{R}^{n \times n_b}, \; \varepsilon^b \in \{-1,1\}^{n_b}$): MILP binary variable representation  
+- **Binary Generators** ($G^b \in \mathbb{R}^{n \times n_b}, \; \varepsilon^b \in \lbrace -1,1 \rbrace^{n_b}$): MILP binary variable representation  
 - **Affine Constraints** ($A^c \in \mathbb{R}^{n_c \times n_g}, \; A^b \in \mathbb{R}^{n_c \times n_b}, \; b \in \mathbb{R}^{n_c}$): Linear constraint integration on $(\varepsilon^c, \varepsilon^b)$
 
 Formally, a Hybrid Zonotope is defined as:
