@@ -53,7 +53,7 @@ The recommended workflow is to activate the `act-main` conda environment and lau
 ### 2. Hybrid Zonotope Verification (ACT Native)
 
 #### Core Innovation
-The Hybrid Zonotope method represents ACT's primary novel contribution: a tensorised verification approach with configurable MILP/LP relaxation strategies.
+The Hybrid Zonotope method represents ACT's primary novel contribution: a tensorized verification approach with configurable MILP/LP relaxation strategies.
 
 #### Mathematical Foundation
 Hybrid Zonotopes extend traditional zonotopes with:
@@ -87,7 +87,7 @@ A^c \varepsilon^c + A^b \varepsilon^b = b
 
 ##### 3. HybridZ-Partial (Mixed MILP+LP)
 - **Relaxation Ratio**: 0.0 < r < 1.0 (configurable)
-- **Strategy**: Fraction r of activation neurons relaxed to LP, (1-r) as MILP binary
+- **Strategy**: Fraction r of neurons in each activation layer relaxed to LP continuous, (1-r) as MILP binary
 - **Precision**: Balanced trade-off between exactness and scalability
 - **Innovation**: Supports adaptive relaxation strategies for improved trade-offs
 

@@ -73,13 +73,13 @@ The following environments are automatically activated by ACT when needed - user
 
 ### 3. Setup Script Features
 
--- The setup script automatically:
--- Checks for conda installation
--- Creates three separate environments with appropriate Python versions
--- Installs all required dependencies
--- Compiles ERAN system dependencies (GMP, MPFR, ELINA, DeepG)
--- Configures Gurobi for optimization
--- Patches \u03b1\u03b2-CROWN imports to prevent conflicts
+- The setup script automatically:
+- Checks for conda installation
+- Creates three separate environments with appropriate Python versions
+- Installs all required dependencies
+- Compiles ERAN system dependencies (GMP, MPFR, ELINA, DeepG)
+- Configures Gurobi for optimization
+- Patches αβ-CROWN imports to prevent conflicts
 
 ## Verification Setup
 
