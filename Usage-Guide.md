@@ -161,11 +161,11 @@ python verifier_tensorised.py \
     --spec_type local_lp \
     --start 0 \
     --end 10 \
-    --epsilon 0.01 \
+    --epsilon 0.1 \
     --norm inf \
     --mean 0.1307 \
     --std 0.3081
-
+```
 
 ### 3. HybridZ Verifier (ACT Native Implementation)
 
