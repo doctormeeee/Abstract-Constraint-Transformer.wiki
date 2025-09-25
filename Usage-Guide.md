@@ -30,7 +30,7 @@ ACT provides a comprehensive command-line interface with parameters organized in
 
 --method METHOD                               # Verification method (depends on verifier):
                                               # ERAN: deepzono, refinezono, deeppoly, refinepoly
-                                              # αβ-CROWN: alpha, beta, alpha_beta
+                                              # αβ-CROWN: alpha_beta
                                               # ACT-HybridZ: hybridz, hybridz_relaxed, hybridz_relaxed_with_bab
                                               # ACT-Interval: interval
 
@@ -126,7 +126,7 @@ python verifier_tensorised.py \
     --spec_type local_lp \
     --start 0 \
     --end 10 \
-    --epsilon 0.1 \
+    --epsilon 0.01 \
     --norm inf \
     --mean 0.1307 \
     --std 0.3081
@@ -149,7 +149,7 @@ python verifier_tensorised.py \
 ### 2. αβ-CROWN Verifier (External Tool Integration)
 
 **Supported Datasets**: Torchvision datasets (`mnist`, `cifar`)  
-**Methods**: `alpha`, `beta`, `alpha_beta`  
+**Methods**: `alpha_beta`  
 
 ```bash
 # MNIST with Alpha-Beta-Crown
@@ -161,25 +161,11 @@ python verifier_tensorised.py \
     --spec_type local_lp \
     --start 0 \
     --end 10 \
-    --epsilon 0.1 \
+    --epsilon 0.01 \
     --norm inf \
     --mean 0.1307 \
     --std 0.3081
 
-# CIFAR-10 with Beta-Crown
-python verifier_tensorised.py \
-    --verifier abcrown \
-    --method beta \
-    --model_path ../models/Sample_models/CIFAR10/small_relu_cifar10_cnn_model_1.onnx \
-    --dataset cifar \
-    --spec_type local_lp \
-    --start 0 \
-    --end 5 \
-    --epsilon 0.01 \
-    --norm inf \
-    --mean 0.4914 0.4822 0.4465 \
-    --std 0.2023 0.1994 0.2010
-```
 
 ### 3. HybridZ Verifier (ACT Native Implementation)
 
@@ -206,7 +192,7 @@ python verifier_tensorised.py \
     --spec_type local_lp \
     --start 0 \
     --end 1 \
-    --epsilon 0.1 \
+    --epsilon 0.01 \
     --norm inf \
     --mean 0.1307 \
     --std 0.3081
@@ -220,7 +206,7 @@ python verifier_tensorised.py \
     --spec_type local_lp \
     --start 0 \
     --end 5 \
-    --epsilon 0.01 \
+    --epsilon 0.001 \
     --norm inf \
     --relaxation_ratio 1.0 \
     --mean 0.4914 0.4822 0.4465 \
@@ -235,7 +221,7 @@ python verifier_tensorised.py \
     --spec_type local_lp \
     --start 0 \
     --end 5 \
-    --epsilon 0.1 \
+    --epsilon 0.01 \
     --norm inf \
     --relaxation_ratio 0.5 \
     --mean 0.1307 \
@@ -254,7 +240,7 @@ python verifier_tensorised.py \
     --spec_type local_lp \
     --start 0 \
     --end 10 \
-    --epsilon 0.1 \
+    --epsilon 0.01 \
     --norm inf \
     --mean 0.1307 \
     --std 0.3081
@@ -294,7 +280,7 @@ python verifier_tensorised.py \
     --spec_type local_lp \
     --start 0 \
     --end 5 \
-    --epsilon 0.1 \
+    --epsilon 0.01 \
     --norm inf \
     --enable_spec_refinement \
     --bab_max_depth 8 \
