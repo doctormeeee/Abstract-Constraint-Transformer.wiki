@@ -39,7 +39,7 @@ cd setup/
 source setup.sh
 ```
 
-This script will create three separate conda environments. **Users only need to work with `act-main`** - the other environments are automatically activated by `verifier_tensorised.py` based on your chosen verifier and method.
+This script will create three separate conda environments. **Users only need to work with `act-main`** - the other environments are automatically activated by `main.py` based on your chosen verifier and method.
 
 #### Primary Environment (`act-main`) - **User Interface**
 - **Purpose**: Main ACT framework entry point and Hybrid Zonotope verification
@@ -91,13 +91,13 @@ conda activate act-main
 cd verifier/
 
 # Test ACT framework
-python verifier_tensorised.py --help
+python main.py --help
 
 # Test αβ-CROWN integration (automatically uses act-abcrown environment)
-python verifier_tensorised.py --verifier abcrown --method alpha_beta --help
+python main.py --verifier abcrown --method alpha_beta --help
 
 # Test ERAN integration (automatically uses act-eran environment)  
-python verifier_tensorised.py --verifier eran --method deeppoly --help
+python main.py --verifier eran --method deeppoly --help
 ```
 
 **Note**: Users do not need to manually activate `act-abcrown` or `act-eran` environments. Simply stay in `act-main` and ACT will handle all environment switching automatically based on your chosen `--verifier` parameter.

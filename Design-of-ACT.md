@@ -9,7 +9,7 @@ ACT employs a modular architecture that seamlessly integrates external verificat
 ```
 ┌─────────────────────────────────────────┐
 │         Unified CLI Interface           │
-│       (verifier_tensorised.py)          │
+│            (main.py)                    │
 └─────────────┬───────────────────────────┘
               │
 ┌─────────────▼───────────────────────────┐
@@ -33,7 +33,7 @@ ACT employs a modular architecture that seamlessly integrates external verificat
 ACT integrates established verification tools through subprocess execution while maintaining parameter compatibility and unified result interpretation.
 
 #### `act-main` Environment and Automatic Verifier Selection
-The recommended workflow is to activate the `act-main` conda environment and launch `verifier_tensorised.py` from there. The pipeline in `verifier_tensorised.py` will automatically select and activate the appropriate verifier method and its corresponding environment (such as `act-abcrown` or `act-eran`) based on the user's command-line arguments. Users do not need to manually activate `act-abcrown` or `act-eran` as all environment switching and tool invocation is handled transparently by ACT. Simply start from `act-main` and run your verification command; ACT will take care of the rest.
+The recommended workflow is to activate the `act-main` conda environment and launch `main.py` from there. The pipeline in `main.py` will automatically select and activate the appropriate verifier method and its corresponding environment (such as `act-abcrown` or `act-eran`) based on the user's command-line arguments. Users do not need to manually activate `act-abcrown` or `act-eran` as all environment switching and tool invocation is handled transparently by ACT. Simply start from `act-main` and run your verification command; ACT will take care of the rest.
 
 #### ERAN Integration Implementation
 - **Subprocess Execution**: ERAN runs in isolated `act-eran` conda environment

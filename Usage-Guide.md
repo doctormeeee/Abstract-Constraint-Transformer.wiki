@@ -9,9 +9,9 @@ Activate the main environment and run verification:
 ```bash
 conda activate act-main
 cd verifier/
-python verifier_tensorised.py [OPTIONS]
+python main.py [OPTIONS]
 ```
-**Note:** Users only need to interact with the `act-main` environment. The `verifier_tensorised.py` script will automatically activate and manage the required verifier environments (`act-abcrown`, `act-eran`) based on your chosen backend and method. There is no need to manually switch or configure these supporting environments.
+**Note:** Users only need to interact with the `act-main` environment. The `main.py` script will automatically activate and manage the required verifier environments (`act-abcrown`, `act-eran`) based on your chosen backend and method. There is no need to manually switch or configure these supporting environments.
 
 ## Command Line Arguments
 
@@ -118,7 +118,7 @@ ACT provides a comprehensive command-line interface with parameters organized in
 
 ```bash
 # MNIST with DeepPoly
-python verifier_tensorised.py \
+python main.py \
     --verifier eran \
     --method deeppoly \
     --model_path ../models/Sample_models/MNIST/small_relu_mnist_cnn_model_1.onnx \
@@ -132,7 +132,7 @@ python verifier_tensorised.py \
     --std 0.3081
 
 # CIFAR-10 with DeepZono
-python verifier_tensorised.py \
+python main.py \
     --verifier eran \
     --method deepzono \
     --model_path ../models/Sample_models/CIFAR10/small_relu_cifar10_cnn_model_1.onnx \
@@ -153,7 +153,7 @@ python verifier_tensorised.py \
 
 ```bash
 # MNIST with Alpha-Beta-Crown
-python verifier_tensorised.py \
+python main.py \
     --verifier abcrown \
     --method alpha_beta \
     --model_path ../models/Sample_models/MNIST/small_relu_mnist_cnn_model_1.onnx \
@@ -184,7 +184,7 @@ python verifier_tensorised.py \
 
 ```bash
 # HybridZ-Full: MNIST verification
-python verifier_tensorised.py \
+python main.py \
     --verifier hybridz \
     --method hybridz \
     --model_path ../models/Sample_models/MNIST/small_relu_mnist_cnn_model_1.onnx \
@@ -198,7 +198,7 @@ python verifier_tensorised.py \
     --std 0.3081
 
 # HybridZ-Relaxed: CIFAR-10 verification  
-python verifier_tensorised.py \
+python main.py \
     --verifier hybridz \
     --method hybridz_relaxed \
     --model_path ../models/Sample_models/CIFAR10/small_relu_cifar10_cnn_model_1.onnx \
@@ -213,7 +213,7 @@ python verifier_tensorised.py \
     --std 0.2023 0.1994 0.2010
 
 # HybridZ-Partial: Mixed MILP+LP with 50% relaxation
-python verifier_tensorised.py \
+python main.py \
     --verifier hybridz \
     --method hybridz_relaxed \
     --model_path ../models/Sample_models/MNIST/small_relu_mnist_cnn_model_1.onnx \
@@ -232,7 +232,7 @@ python verifier_tensorised.py \
 
 ```bash
 # CSV-based batch verification
-python verifier_tensorised.py \
+python main.py \
     --verifier hybridz \
     --method hybridz \
     --model_path ../models/Sample_models/MNIST/small_relu_mnist_cnn_model_1.onnx \
@@ -250,7 +250,7 @@ python verifier_tensorised.py \
 
 ```bash
 # Local VNNLIB with anchor points
-python verifier_tensorised.py \
+python main.py \
     --verifier hybridz \
     --method hybridz \
     --model_path ../models/Sample_models/MNIST/small_relu_mnist_cnn_model_1.onnx \
@@ -259,7 +259,7 @@ python verifier_tensorised.py \
     --anchor ../data/anchor/mnist_csv.csv
 
 # Set-based VNNLIB verification
-python verifier_tensorised.py \
+python main.py \
     --verifier hybridz \
     --method hybridz_relaxed \
     --model_path ../models/Sample_models/MNIST/small_relu_mnist_cnn_model_1.onnx \
@@ -272,7 +272,7 @@ python verifier_tensorised.py \
 
 ```bash
 # HybridZ with BaB specification refinement
-python verifier_tensorised.py \
+python main.py \
     --verifier hybridz \
     --method hybridz_relaxed_with_bab \
     --model_path ../models/Sample_models/MNIST/small_relu_mnist_cnn_model_1.onnx \

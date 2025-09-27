@@ -18,9 +18,15 @@ Abstract-Constraint-Transformer/
 │
 ├── verifier/                           # Main verification framework and interfaces
 │   ├── README.md                       # Verifier module documentation and usage guide
-│   ├── verifier_tensorised.py          # Main unified verification interface (entry point)
-│   ├── abcrown_runner.py               # αβ-CROWN integration and execution wrapper
-│   ├── hybridz_tensorised.py           # ACT Hybrid Zonotope verification implementation
+│   ├── main.py                         # Main unified verification interface (entry point)
+│   ├── base_verifier.py                # Base verifier class with common functionality
+│   ├── eran_verifier.py                # ERAN integration and execution wrapper
+│   ├── abcrown_verifier.py             # αβ-CROWN integration and execution wrapper
+│   ├── interval_verifier.py            # ACT Interval verification implementation
+│   ├── hybridz_verifier.py             # ACT Hybrid Zonotope verification implementation
+│   ├── hybridz_transformers.py         # Hybrid Zonotope abstract transformer classes
+│   ├── hybridz_operations.py           # Hybrid Zonotope operation methods
+│   ├── abcrown_runner.py               # Legacy αβ-CROWN runner (deprecated)
 │   ├── bab_spec_refinement.py          # Branch-and-bound specification refinement
 │   ├── dataset.py                      # Dataset loading and preprocessing utilities
 │   ├── model.py                        # Neural network model loading and parsing
@@ -70,10 +76,11 @@ Abstract-Constraint-Transformer/
 
 ### `/verifier/` - Core Verification Framework
 The main verification engine containing:
-- **Entry Point**: `verifier_tensorised.py` - Unified command-line interface
-- **Core Algorithms**: `hybridz_tensorised.py` - Novel Hybrid Zonotope implementation
+- **Entry Point**: `main.py` - Unified command-line interface
+- **Modular Verifiers**: `base_verifier.py`, `eran_verifier.py`, `abcrown_verifier.py`, `interval_verifier.py`, `hybridz_verifier.py` - Separate verifier implementations
+- **Core Algorithms**: `hybridz_transformers.py`, `hybridz_operations.py` - Novel Hybrid Zonotope implementation
 - **Specification Refinement**: `bab_spec_refinement.py` - Prototype Branch-and-Bound based specification refinement
-- **External Integration**: `abcrown_runner.py` - αβ-CROWN wrapper
+- **External Integration**: `abcrown_runner.py` - Legacy αβ-CROWN wrapper (deprecated)
 - **Specification Handling**: `spec.py`, `vnnlib_parser.py` - Multiple format support
 - **Model & Dataset**: `model.py`, `dataset.py` - Neural network parsing and dataset preprocessing
 For directory-specific usage and advanced options, see: [`verifier/README.md`](https://github.com/doctormeeee/Abstract-Constraint-Transformer/blob/main/verifier/README.md)
