@@ -26,7 +26,7 @@ Abstract-Constraint-Transformer/
 │   ├── hybridz_verifier.py             # ACT Hybrid Zonotope verification implementation
 │   ├── hybridz_transformers.py         # Hybrid Zonotope abstract transformer classes
 │   ├── hybridz_operations.py           # Hybrid Zonotope operation methods
-│   ├── abcrown_runner.py               # Legacy αβ-CROWN runner (deprecated)
+│   ├── abcrown_runner.py               # αβ-CROWN runner
 │   ├── bab_spec_refinement.py          # Branch-and-bound specification refinement
 │   ├── dataset.py                      # Dataset loading and preprocessing utilities
 │   ├── model.py                        # Neural network model loading and parsing
