@@ -80,7 +80,7 @@ The main verification engine containing:
 - **Modular Verifiers**: `base_verifier.py`, `eran_verifier.py`, `abcrown_verifier.py`, `interval_verifier.py`, `hybridz_verifier.py` - Separate verifier implementations
 - **Core Algorithms**: `hybridz_transformers.py`, `hybridz_operations.py` - Novel Hybrid Zonotope implementation
 - **Specification Refinement**: `bab_spec_refinement.py` - Prototype Branch-and-Bound based specification refinement
-- **External Integration**: `abcrown_runner.py` - Legacy αβ-CROWN wrapper (deprecated)
+- **External Integration**: `abcrown_runner.py` - αβ-CROWN wrapper
 - **Specification Handling**: `spec.py`, `vnnlib_parser.py` - Multiple format support
 - **Model & Dataset**: `model.py`, `dataset.py` - Neural network parsing and dataset preprocessing
 For directory-specific usage and advanced options, see: [`verifier/README.md`](https://github.com/doctormeeee/Abstract-Constraint-Transformer/blob/main/verifier/README.md)
