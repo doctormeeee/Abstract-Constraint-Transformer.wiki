@@ -111,6 +111,48 @@ ACT provides a comprehensive command-line interface with parameters organized in
 
 ## Verification Examples
 
+### Simplified CLI Examples (Using Configuration Defaults)
+
+With the default configuration system in `configs/`, verification can be run with minimal parameters. Appropriate defaults are automatically loaded based on the verifier, method, and dataset combination.
+
+```bash
+# αβ-CROWN verification - minimal parameters
+python main.py \
+    --verifier abcrown \
+    --method alpha_beta \
+    --model_path ../models/Sample_models/CIFAR10/small_relu_cifar10_cnn_model_1.onnx \
+    --dataset cifar10 \
+    --epsilon 0.01 \
+    --start 0 \
+    --end 1
+
+# HybridZ verification with BaB - minimal parameters
+python main.py \
+    --verifier hybridz \
+    --method hybridz_relaxed \
+    --model_path ../models/Sample_models/MNIST/small_relu_mnist_cnn_model_1.onnx \
+    --dataset mnist \
+    --epsilon 0.01 \
+    --start 0 \
+    --end 5
+
+# ERAN verification - minimal parameters
+python main.py \
+    --verifier eran \
+    --method deeppoly \
+    --model_path ../models/Sample_models/MNIST/small_relu_mnist_cnn_model_1.onnx \
+    --dataset mnist \
+    --epsilon 0.01 \
+    --start 0 \
+    --end 10
+```
+
+**Note**: The above examples use configuration defaults for `mean`, `std`, `norm`, `spec_type`, and other common parameters. This reduces CLI complexity while preserving full functionality.
+
+### Detailed CLI Examples (Full Parameter Control)
+
+For advanced usage or custom datasets, any default parameter can be overridden:
+
 ### 1. ERAN Verifier (External Tool Integration)
 
 **Supported Datasets**: Torchvision datasets (`mnist`, `cifar10`)  
