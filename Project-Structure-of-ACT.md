@@ -8,6 +8,16 @@ Abstract-Constraint-Transformer/
 ├── .gitmodules                         # Git submodule configuration for ERAN and αβ-CROWN
 ├── .gitignore                          # Git ignore patterns for Python, conda environments, etc
 │
+├── configs/                            # Verification configuration files and defaults
+│   ├── abcrown_defaults.ini            # Default parameters for αβ-CROWN verifier
+│   ├── eran_defaults.ini               # Default parameters for ERAN verifier  
+│   ├── hybridz_defaults.ini            # Default parameters for Hybrid Zonotope verifier
+│   └── [dataset]_defaults.ini          # Dataset-specific default configurations
+│
+├── gurobi/                             # Gurobi MILP solver integration
+│   ├── README.md                       # Gurobi setup and licensing guide
+│   └── gurobi.lic                      # Gurobi license file (user-provided)
+│
 ├── setup/                              # Environment setup scripts and requirements
 │   ├── README.md                       # Setup documentation and troubleshooting guide
 │   ├── setup.sh                        # Main automated setup script for all environments
@@ -19,21 +29,36 @@ Abstract-Constraint-Transformer/
 ├── verifier/                           # Main verification framework and interfaces
 │   ├── README.md                       # Verifier module documentation and usage guide
 │   ├── main.py                         # Main unified verification interface (entry point)
-│   ├── base_verifier.py                # Base verifier class with common functionality
-│   ├── eran_verifier.py                # ERAN integration and execution wrapper
-│   ├── abcrown_verifier.py             # αβ-CROWN integration and execution wrapper
-│   ├── interval_verifier.py            # ACT Interval verification implementation
-│   ├── hybridz_verifier.py             # ACT Hybrid Zonotope verification implementation
-│   ├── hybridz_transformers.py         # Hybrid Zonotope abstract transformer classes
-│   ├── hybridz_operations.py           # Hybrid Zonotope operation methods
-│   ├── abcrown_runner.py               # αβ-CROWN runner
-│   ├── bab_spec_refinement.py          # Branch-and-bound specification refinement
-│   ├── dataset.py                      # Dataset loading and preprocessing utilities
-│   ├── model.py                        # Neural network model loading and parsing
-│   ├── spec.py                         # Specification handling (VNNLIB, local robustness)
-│   ├── type.py                         # Type definitions and data structures
-│   ├── vnnlib_parser.py                # VNNLIB specification format parser
-│   └── empty_config.yaml               # Required configuration file for αβ-CROWN backend operation
+│   ├── path_config.py                  # Centralized path configuration for module imports
+│   │
+│   ├── abstract_constraint_solver/     # Core verification algorithm implementations
+│   │   ├── base_verifier.py            # Base verifier class with common functionality
+│   │   │
+│   │   ├── abcrown/                    # αβ-CROWN integration module
+│   │   │   ├── abcrown_verifier.py     # αβ-CROWN integration and execution wrapper
+│   │   │   ├── abcrown_runner.py       # αβ-CROWN backend runner script
+│   │   │   └── empty_config.yaml       # Required configuration file for αβ-CROWN operation
+│   │   │
+│   │   ├── eran/                       # ERAN integration module
+│   │   │   └── eran_verifier.py        # ERAN integration and execution wrapper
+│   │   │
+│   │   ├── hybridz/                    # ACT Hybrid Zonotope verification module
+│   │   │   ├── hybridz_verifier.py     # Hybrid Zonotope verification implementation
+│   │   │   ├── hybridz_transformers.py # Hybrid Zonotope abstract transformer classes
+│   │   │   └── hybridz_operations.py   # Hybrid Zonotope operation methods and MILP/LP integration
+│   │   │
+│   │   └── interval/                   # ACT Interval verification module
+│   │       └── interval_verifier.py    # Interval arithmetic verification implementation
+│   │
+│   ├── spec_parser/                    # Specification parsing and dataset handling
+│   │   ├── dataset.py                  # Dataset loading and preprocessing utilities
+│   │   ├── model.py                    # Neural network model loading and parsing
+│   │   ├── spec.py                     # Specification handling (VNNLIB, local robustness)
+│   │   ├── type.py                     # Type definitions and data structures
+│   │   └── vnnlib_parser.py            # VNNLIB specification format parser
+│   │
+│   └── bab_refinement/                 # Branch-and-bound refinement algorithms
+│       └── bab_spec_refinement.py      # Branch-and-bound specification refinement
 │
 ├── modules/                            # External verifier submodules
 │   ├── README.md                       # Submodules overview and integration notes
@@ -74,15 +99,49 @@ Abstract-Constraint-Transformer/
 
 ## Key Directories
 
+### **Hierarchical Architecture Benefits**
+The modular structure provides:
+- **Clear Separation**: Each verifier algorithm in its own module
+- **Centralized Configuration**: Unified path management and default parameters  
+- **Easy Extension**: Add new verifiers by creating new modules in `abstract_constraint_solver/`
+- **Independent Development**: Each module can be developed and tested separately
+- **Clean Imports**: Centralized path configuration eliminates import complexity
+
+### `/configs/` - Configuration Management
+Centralized parameter defaults and settings:
+- **Verifier Defaults**: Pre-configured optimal parameters for each verification algorithm
+- **Dataset Defaults**: Dataset-specific normalization and preprocessing settings
+- **Extensible**: Easy to add new configurations for custom verifiers or datasets
+
+### `/gurobi/` - MILP/LP Solver Integration  
+Gurobi optimization solver setup:
+- **License Management**: Centralized license file location
+- **Environment Detection**: Automatic license path resolution
+- **Integration**: Seamless MILP backend for Hybrid Zonotope verification
+
 ### `/verifier/` - Core Verification Framework
-The main verification engine containing:
+The main verification engine with hierarchical organization:
+
+#### **Main Interface**
 - **Entry Point**: `main.py` - Unified command-line interface
-- **Modular Verifiers**: `base_verifier.py`, `eran_verifier.py`, `abcrown_verifier.py`, `interval_verifier.py`, `hybridz_verifier.py` - Separate verifier implementations
-- **Core Algorithms**: `hybridz_transformers.py`, `hybridz_operations.py` - Novel Hybrid Zonotope implementation
-- **Specification Refinement**: `bab_spec_refinement.py` - Prototype Branch-and-Bound based specification refinement
-- **External Integration**: `abcrown_runner.py` - αβ-CROWN wrapper
-- **Specification Handling**: `spec.py`, `vnnlib_parser.py` - Multiple format support
-- **Model & Dataset**: `model.py`, `dataset.py` - Neural network parsing and dataset preprocessing
+- **Path Configuration**: `path_config.py` - Centralized module import path management
+
+#### **`/abstract_constraint_solver/` - Verification Algorithm Implementations**
+- **Base Framework**: `base_verifier.py` - Common verifier functionality and interface
+- **ABCrown Module**: `abcrown/` - Complete αβ-CROWN integration with dedicated runner
+- **ERAN Module**: `eran/` - ERAN abstract interpretation integration
+- **HybridZ Module**: `hybridz/` - Novel Hybrid Zonotope verification with MILP/LP backend
+- **Interval Module**: `interval/` - Interval arithmetic verification methods
+
+#### **`/spec_parser/` - Specification and Data Handling**
+- **Specification Parsing**: `spec.py`, `vnnlib_parser.py` - Multiple format support (VNNLIB, JSON, etc.)
+- **Model Loading**: `model.py` - Neural network parsing (ONNX, PyTorch)
+- **Dataset Processing**: `dataset.py` - Dataset preprocessing and normalization
+- **Type Definitions**: `type.py` - Core data structures and enumerations
+
+#### **`/bab_refinement/` - Advanced Refinement Algorithms**
+- **Specification Refinement**: `bab_spec_refinement.py` - Branch-and-bound based property refinement
+
 For directory-specific usage and advanced options, see: [`verifier/README.md`](https://github.com/doctormeeee/Abstract-Constraint-Transformer/blob/main/verifier/README.md)
 
 ### `/modules/` - External Verifier Integration
