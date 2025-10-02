@@ -50,7 +50,7 @@ Abstract-Constraint-Transformer/
 │   │   └── interval/                   # ACT Interval verification module
 │   │       └── interval_verifier.py    # Interval arithmetic verification implementation
 │   │
-│   ├── spec_parser/                    # Specification parsing and dataset handling
+│   ├── input_parser/                    # Specification parsing and dataset handling
 │   │   ├── dataset.py                  # Dataset loading and preprocessing utilities
 │   │   ├── model.py                    # Neural network model loading and parsing
 │   │   ├── spec.py                     # Specification handling (VNNLIB, local robustness)
@@ -133,7 +133,7 @@ The main verification engine with hierarchical organization:
 - **HybridZ Module**: `hybridz/` - Novel Hybrid Zonotope verification with MILP/LP backend
 - **Interval Module**: `interval/` - Interval arithmetic verification methods
 
-#### **`/spec_parser/` - Specification and Data Handling**
+#### **`/input_parser/` - Specification and Data Handling**
 - **Specification Parsing**: `spec.py`, `vnnlib_parser.py` - Multiple format support (VNNLIB, JSON, etc.)
 - **Model Loading**: `model.py` - Neural network parsing (ONNX, PyTorch)
 - **Dataset Processing**: `dataset.py` - Dataset preprocessing and normalization
